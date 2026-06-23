@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Bug</title>
+</head>
+<body>
+
+<h1>Edit Bug</h1>
+
+<form method="POST">
+
+    <label>Title:</label><br>
+    <input type="text" name="title" value="{{ bug[1] }}" required>
+    <br><br>
+
+    <label>Priority:</label><br>
+    <select name="priority">
+        <option value="Low" {% if bug[2] == 'Low' %}selected{% endif %}>Low</option>
+        <option value="Medium" {% if bug[2] == 'Medium' %}selected{% endif %}>Medium</option>
+        <option value="High" {% if bug[2] == 'High' %}selected{% endif %}>High</option>
+    </select>
+
+    <br><br>
+
+    <button type="submit">Update Bug</button>
+
+</form>
+
+<br>
+<a href="/">Back to Bug List</a>
+
+</body>
+</html>

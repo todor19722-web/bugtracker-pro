@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BugTracker Pro</title>
+</head>
+<body>
+
+    <h1>BugTracker Pro</h1>
+
+    <h2>Add Bug</h2>
+
+    <form action="/add-bug" method="POST">
+        <input type="text" name="title" placeholder="Bug title" required>
+
+        <select name="priority">
+            <option value="Low">Low</option>
+            <option value="Medium">Medium</option>
+            <option value="High">High</option>
+        </select>
+
+        <button type="submit">Add Bug</button>
+    </form>
+
+    <hr>
+
+    <h2>Bug List</h2>
+
+{% if bugs %}
+    <ul>
+    {% for bug in bugs %}
+        <li>
+            <strong>{{ bug[1] }}</strong> - {{ bug[2] }}
+
+            <a href="/edit/{{ bug[0] }}">[Edit]</a>
+            <a href="/delete/{{ bug[0] }}">[Delete]</a>
+        </li>
+    {% endfor %}
+    </ul>
+{% else %}
+    <p>No bugs yet.</p>
+{% endif %}
+
+</body>
+</html>
