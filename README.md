@@ -1,14 +1,20 @@
 # BugTracker Pro
 
-A bug tracking web application built using Flask.
+A simple bug tracking web application built with Flask and SQLite.
 
-## Goals
+## Features
+- Create bug reports
+- Edit bug reports
+- Delete bug reports
+- View all bugs
+- Persistent storage using SQLite
 
-- Learn Python web development
-- Learn Git and GitLab
-- Learn QA concepts
-- Learn automated testing
+## Tech Stack
+- Python
+- Flask
+- SQLite
+- HTML (Jinja2 templates)
+- Pytest
 
-## Current Status
-
-Project setup completed.
+## Testing
+Run tests:
