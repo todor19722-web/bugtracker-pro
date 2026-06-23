@@ -1,8 +1,14 @@
-from app import app
+import pytest
+from app.app import app
 
-def test_homepage():
+
+@pytest.fixture
+def client():
     app.testing = True
-    client = app.test_client()
+    with app.test_client() as client:
+        yield client
 
+
+def test_homepage(client):
     response = client.get("/")
     assert response.status_code == 200

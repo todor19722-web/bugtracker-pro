@@ -1,8 +1,7 @@
 import sqlite3
 from flask import Flask, render_template, request, redirect, url_for
 
-app = Flask(__name__, template_folder="../templates")
-
+app = Flask(__name__)
 
 # ---------------- DATABASE ----------------
 def init_db():
@@ -18,11 +17,10 @@ def init_db():
     conn.commit()
     conn.close()
 
-
 init_db()
 
 
-# ---------------- HOME ----------------
+# ---------------- ROUTES ----------------
 @app.route("/")
 def home():
     conn = sqlite3.connect("bugs.db")
@@ -30,11 +28,9 @@ def home():
     cursor.execute("SELECT * FROM bugs")
     bugs = cursor.fetchall()
     conn.close()
-
     return render_template("index.html", bugs=bugs)
 
 
-# ---------------- ADD BUG ----------------
 @app.route("/add-bug", methods=["POST"])
 def add_bug():
     title = request.form.get("title")
@@ -53,7 +49,6 @@ def add_bug():
     return redirect(url_for("home"))
 
 
-# ---------------- DELETE BUG ----------------
 @app.route("/delete/<int:bug_id>")
 def delete_bug(bug_id):
     conn = sqlite3.connect("bugs.db")
@@ -61,11 +56,9 @@ def delete_bug(bug_id):
     cursor.execute("DELETE FROM bugs WHERE id = ?", (bug_id,))
     conn.commit()
     conn.close()
-
     return redirect(url_for("home"))
 
 
-# ---------------- EDIT BUG ----------------
 @app.route("/edit/<int:bug_id>", methods=["GET", "POST"])
 def edit_bug(bug_id):
     conn = sqlite3.connect("bugs.db")
@@ -92,6 +85,5 @@ def edit_bug(bug_id):
     return render_template("edit.html", bug=bug)
 
 
-# ---------------- RUN APP ----------------
 if __name__ == "__main__":
     app.run(debug=True)
